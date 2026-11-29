@@ -5,7 +5,7 @@ include:
 # Replace network named "gemfire-cluster-networks" with "net"
 services:
   gemfire-locator-0:
-    image: gemfire/gemfire-all:10.1-jdk17
+    image: gemfire/gemfire-all:10.3-jdk17
     command: gfsh start locator --name=locator-0 --hostname-for-clients=localhost --J='-Dgemfire.jmx-manager-hostname-for-clients=localhost'
     environment:
       - ACCEPT_TERMS=y
@@ -26,7 +26,7 @@ services:
       retries: 5
     networks: [net]
   gemfire-server-0:
-    image: gemfire/gemfire-all:10.1-jdk17
+    image: gemfire/gemfire-all:10.3-jdk17
     depends_on:
       gemfire-locator-0:
         condition: service_healthy
