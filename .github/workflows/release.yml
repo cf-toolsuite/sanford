@@ -61,7 +61,7 @@ jobs:
             model-api: ollama
             jar-base-name: sanford-ollama-weaviate
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: gradle/actions/wrapper-validation@v4
       - name: Set up Java
         uses: actions/setup-java@v4
